@@ -1,0 +1,17 @@
+Food category icons
+====================
+
+Every SVG in this folder is a Twemoji glyph (Twitter's open-source emoji art),
+downloaded from https://github.com/jdecked/twemoji at version 17.0.3 and renamed
+after the food category it represents (e.g. 1f35a.svg → rice.svg, the bowl of
+rice).
+
+Twemoji — https://github.com/jdecked/twemoji
+Graphics license: CC-BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Code license: MIT
+
+The set covers the whole Unicode "Food & Drink" emoji group plus the edible
+animals, seafood, grains, seasoning and kitchen kit that a food log needs, so
+the app can illustrate a meal without any AI call or network request. Icons are
+regenerated with `bun scripts/fetch-food-emoji.ts` from the category table in
+src/data/foodIcons.ts.
