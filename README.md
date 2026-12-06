@@ -9,6 +9,52 @@ week, and chat with a coach. No account, no server — your data stays in your b
 一个基于 [maxgfr/calorie-ai-tracker](https://github.com/maxgfr/calorie-ai-tracker) 的双语樱花主题衍生版本。
 用文字或照片记录饮食，让 AI 估算热量与营养素，追踪一周进度，还能和教练对话。无需账号、无服务器，数据只留在你的浏览器里。
 
+## Screenshots / 页面截图
+
+All screenshots below use the same **sample data** — seven logged days, a 2,000 kcal goal, and a
+short coach conversation — so you can see what the app looks like with real content before
+connecting a model. Click any image to open the full-size version.
+
+以下截图均使用同一份**示例数据**：连续 7 天记录、2,000 千卡目标、一段简短的教练对话。你可以在连接模型之前就看到应用填入真实内容后的样子。点击图片可查看原图。
+
+### Today / 今天 — meals, calorie ring, macros and the journal note / 餐食、热量环、营养素与手帐笔记
+
+<p align="center">
+  <a href="docs/screenshots/day-en.png"><img src="docs/screenshots/day-en.png" width="430" alt="Today page in English with three sample meals and a calorie ring"></a>
+  <a href="docs/screenshots/day-zh.png"><img src="docs/screenshots/day-zh.png" width="430" alt="今天页面（中文），含三餐示例与热量环"></a>
+</p>
+<p align="center"><sub>English · 中文</sub></p>
+
+### Week / 本周 — daily bars, averages, on-target days and streaks / 每日柱状图、日均、达标天数与连续记录
+
+<p align="center">
+  <a href="docs/screenshots/week-en.png"><img src="docs/screenshots/week-en.png" width="430" alt="Week page in English with a seven-day calorie chart"></a>
+  <a href="docs/screenshots/week-zh.png"><img src="docs/screenshots/week-zh.png" width="430" alt="本周页面（中文），含七天热量图表"></a>
+</p>
+<p align="center"><sub>English · 中文</sub></p>
+
+### Goals / 目标 — profile, body measurements and daily targets / 个人资料、身体数据与每日目标
+
+<p align="center">
+  <a href="docs/screenshots/goals-en.png"><img src="docs/screenshots/goals-en.png" width="250" alt="Goals page in English"></a>
+  <a href="docs/screenshots/goals-zh.png"><img src="docs/screenshots/goals-zh.png" width="250" alt="目标页面（中文）"></a>
+</p>
+<p align="center"><sub>English · 中文</sub></p>
+
+### Coach / 教练 — a streamed answer grounded in your week / 基于本周数据的流式回答
+
+<p align="center">
+  <a href="docs/screenshots/coach-en.png"><img src="docs/screenshots/coach-en.png" width="430" alt="Coach page in English with a sample conversation"></a>
+  <a href="docs/screenshots/coach-zh.png"><img src="docs/screenshots/coach-zh.png" width="430" alt="教练页面（中文），含示例对话"></a>
+</p>
+<p align="center"><sub>English · 中文</sub></p>
+
+The screenshots are generated locally by `scripts/shot-readme.ts`; no API key or network call is
+involved. See [Develop](#develop) for the commands. For a walkthrough in motion, see
+[docs/demo.gif](docs/demo.gif).
+
+截图由 `scripts/shot-readme.ts` 在本地生成，不需要 API 密钥，也不发起网络请求。生成命令见下方[开发](#开发)一节；动态演示见 [docs/demo.gif](docs/demo.gif)。
+
 ## What's different from upstream / 与上游的差异
 
 - **Bilingual UI (English default)** — English and Chinese throughout. The language is detected
@@ -60,6 +106,10 @@ bun run dev        # http://localhost:5173/
 bun run test       # unit tests
 bun run typecheck
 bun run build      # dist/, relative paths, any static host
+
+# Regenerate the README screenshots (needs a local Chrome and a preview server)
+node node_modules/vite/bin/vite.js preview --port 4288 &
+BASE=http://127.0.0.1:4288 bun scripts/shot-readme.ts
 ```
 
 Stack: Bun, Vite, React 19, TypeScript, Tailwind CSS 4, llm-connect, llm-models, AI SDK, Zod, idb.
@@ -102,6 +152,10 @@ bun run dev        # http://localhost:5173/
 bun run test       # 单元测试
 bun run typecheck
 bun run build      # dist/，相对路径，可部署到任意静态托管
+
+# 重新生成 README 截图（需本机安装 Chrome，并先启动预览服务）
+node node_modules/vite/bin/vite.js preview --port 4288 &
+BASE=http://127.0.0.1:4288 bun scripts/shot-readme.ts
 ```
 
 技术栈：Bun、Vite、React 19、TypeScript、Tailwind CSS 4、llm-connect、llm-models、AI SDK、Zod、idb。
